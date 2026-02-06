@@ -2,7 +2,7 @@
   "name": "Brick Breaker",
   "short_name": "Breaker",
   "description": "A classic brick breaker game",
-  "start_url": "/index.html",
+  "start_url": ".",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f0f2d",
