@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Breaker">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Brick Breaker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #0f0f2d;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #fff;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+    }
+
+    #hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 500px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    #hud .lives span { color: #ff4466; }
+    #hud .score span { color: #44ddff; }
+    #hud .level span { color: #88ff66; }
+
+    #game-canvas {
+      display: block;
+      background: #0f0f2d;
+      flex-grow: 1;
+    }
+
+    /* Overlay screens */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(15, 15, 45, 0.92);
+      z-index: 10;
+      transition: opacity 0.3s;
+    }
+    .overlay.hidden { display: none; }
+
+    .overlay h1 {
+      font-size: 36px;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    .overlay h2 {
+      font-size: 22px;
+      margin-bottom: 24px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+    .overlay p {
+      font-size: 16px;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      padding: 14px 40px;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 8px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .btn-primary { background: linear-gradient(135deg, #4466ff, #6644ff); }
+    .btn-secondary { background: linear-gradient(135deg, #ff4466, #ff6644); }
+    .btn:active { transform: scale(0.95); }
+
+    .final-score { font-size: 48px; font-weight: 800; color: #44ddff; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <!-- Start Screen -->
+  <div id="start-screen" class="overlay">
+    <h1>BRICK BREAKER</h1>
+    <h2>Swipe to move the paddle</h2>
+    <button class="btn btn-primary" id="btn-start">PLAY</button>
+    <p>Tap to launch the ball</p>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="overlay hidden">
+    <h1>GAME OVER</h1>
+    <div class="final-score" id="final-score">0</div>
+    <p>Score</p>
+    <button class="btn btn-secondary" id="btn-restart">PLAY AGAIN</button>
+  </div>
+
+  <!-- Level Complete Screen -->
+  <div id="levelcomplete-screen" class="overlay hidden">
+    <h1>LEVEL COMPLETE!</h1>
+    <h2 id="next-level-label">Level 2</h2>
+    <button class="btn btn-primary" id="btn-next">NEXT LEVEL</button>
+  </div>
+
+  <!-- Win Screen -->
+  <div id="win-screen" class="overlay hidden">
+    <h1>YOU WIN!</h1>
+    <div class="final-score" id="win-score">0</div>
+    <p>Final Score</p>
+    <button class="btn btn-primary" id="btn-win-restart">PLAY AGAIN</button>
+  </div>
+
+  <div id="hud">
+    <div class="lives">&#x2764; <span id="lives">3</span></div>
+    <div class="score">SCORE <span id="score">0</span></div>
+    <div class="level">LV <span id="level">1</span></div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
